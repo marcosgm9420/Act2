@@ -13,7 +13,6 @@
   padding: 2px 8px;
   border-radius: 8px;
   font-size: 12px;
-  color: #000000;
 }
 
 .status-IN_TRANSIT {
@@ -22,6 +21,7 @@
 
 .status-IN_TRANSIT .badge {
   background: var(--ion-color-warning);
+  color: var(--ion-color-warning-contrast);
 }
 
 .status-INSPECTED {
@@ -30,6 +30,7 @@
 
 .status-INSPECTED .badge {
   background: var(--ion-color-success);
+  color: var(--ion-color-success-contrast);
 }
 
 .status-REJECTED {
@@ -38,4 +39,5 @@
 
 .status-REJECTED .badge {
   background: var(--ion-color-danger);
+  color: var(--ion-color-danger-contrast);
 }
