@@ -2,7 +2,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { IonButton, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
-import { WarehousePackage } from '../../models/package.model';
+
+import type { WarehousePackage } from '../../models/package.model';
 
 @Component({
   selector: 'app-package-card',

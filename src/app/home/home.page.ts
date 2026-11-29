@@ -15,9 +15,10 @@ import {
   IonLabel,
   IonButtons,
 } from '@ionic/angular';
-import { PackageService } from '../services/package.service';
-import { WarehousePackage } from '../models/package.model';
+
 import { PackageCardComponent } from '../components/package-card/package-card.component';
+import type { WarehousePackage } from '../models/package.model';
+import { PackageService } from '../services/package.service';
 
 @Component({
   selector: 'app-home',

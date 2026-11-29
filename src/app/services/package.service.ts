@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import { WarehousePackage } from '../models/package.model';
+
+import type { WarehousePackage } from '../models/package.model';
 
 @Injectable({ providedIn: 'root' })
 export class PackageService {
