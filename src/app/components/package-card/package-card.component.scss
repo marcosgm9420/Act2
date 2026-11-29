@@ -1,0 +1,41 @@
+.card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-left: 10px;
+}
+
+.info {
+  flex: 1;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #000000;
+}
+
+.status-IN_TRANSIT {
+  border-left: 6px solid var(--ion-color-warning);
+}
+
+.status-IN_TRANSIT .badge {
+  background: var(--ion-color-warning);
+}
+
+.status-INSPECTED {
+  border-left: 6px solid var(--ion-color-success);
+}
+
+.status-INSPECTED .badge {
+  background: var(--ion-color-success);
+}
+
+.status-REJECTED {
+  border-left: 6px solid var(--ion-color-danger);
+}
+
+.status-REJECTED .badge {
+  background: var(--ion-color-danger);
+}

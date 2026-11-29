@@ -1,0 +1,42 @@
+﻿name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Construir imagen Docker
+        run: docker build -t logitrack .
+
+      - name: Levantar LocalStack
+        run: docker compose up -d localstack
+
+      - name: Esperar a LocalStack
+        run: |
+          for i in $(seq 1 30); do
+            curl -s localhost:4566/_localstack/health | grep -q '"s3": "\(available\|running\)"' && break
+            sleep 2
+          done
+
+      - name: Deploy en S3 (LocalStack)
+        run: sh deploy-localstack.sh
+
+      - name: Comprobar despliegue
+        run: curl -sf http://logitrack.s3-website.localhost.localstack.cloud:4566/ | grep "<app-root>"
