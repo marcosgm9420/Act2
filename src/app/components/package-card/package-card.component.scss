@@ -9,6 +9,16 @@
   flex: 1;
 }
 
+ion-button {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+
+ion-button ion-icon {
+  font-size: 30px;
+}
+
 .badge {
   padding: 2px 8px;
   border-radius: 8px;
