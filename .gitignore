@@ -76,3 +76,5 @@ Thumbs.db
 /playwright/.cache/
 
 /.claude
+/.vercel
+.vercel
