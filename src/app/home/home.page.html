@@ -25,6 +25,11 @@
 </ion-header>
 
 <ion-content>
+  <div class="resultados" role="status">
+    @if (searchTerm() || priorityFilter() !== 'ALL') {
+      <p>{{ filteredPackages().length }} paquete(s) encontrado(s)</p>
+    }
+  </div>
   <ion-list>
     @for (pkg of filteredPackages(); track pkg.id) {
       <ion-item-sliding>
