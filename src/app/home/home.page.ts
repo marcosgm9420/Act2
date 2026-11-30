@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
   IonToolbar,
@@ -25,6 +26,7 @@ import { PackageService } from '../services/package.service';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   imports: [
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -49,17 +51,13 @@ export class HomePage {
   readonly priorityFilter = signal<WarehousePackage['priority'] | 'ALL'>('ALL');
 
   readonly filteredPackages = computed(() => {
-    const term = this.searchTerm().toLowerCase();
+    const term = (this.searchTerm() ?? '').toLowerCase();
     const priority = this.priorityFilter();
     return this.packageService
       .packages()
       .filter((p) => p.trackingCode.toLowerCase().includes(term))
       .filter((p) => priority === 'ALL' || p.priority === priority);
   });
-
-  onSearch(value: string | null | undefined): void {
-    this.searchTerm.set(value ?? '');
-  }
 
   onPriorityChange(value: WarehousePackage['priority'] | 'ALL'): void {
     this.priorityFilter.set(value);

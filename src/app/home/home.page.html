@@ -19,7 +19,7 @@
     <ion-searchbar
       placeholder="Buscar por código de seguimiento"
       [debounce]="300"
-      (ionInput)="onSearch($event.detail.value)"
+      [(ngModel)]="searchTerm"
     ></ion-searchbar>
   </ion-toolbar>
 </ion-header>
